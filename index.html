@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>المكتبة العلمية | مدرسة خالد بن الوليد</title>
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Tajawal:wght@300;500;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-color: #1a3c34; 
+            --accent-color: #c5a059;  
+            --text-light: #f4f4f4;
+        }
+
+        body, html {
+            margin: 0;
+            padding: 0;
+            height: 100%;
+            font-family: 'Tajawal', sans-serif;
+            background-color: #0d1b1e;
+            color: var(--text-light);
+            overflow-x: hidden;
+        }
+
+        /* شريط الإشراف العلوي */
+        .school-header {
+            background: rgba(0, 0, 0, 0.5);
+            backdrop-filter: blur(8px);
+            width: 100%;
+            padding: 10px 0;
+            text-align: center;
+            border-bottom: 2px solid var(--accent-color);
+            position: fixed;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .school-name { margin: 5px 0; font-size: 1.1rem; color: var(--accent-color); font-weight: 500; }
+        .student-credit { font-size: 0.95rem; color: #fff; margin-top: 5px; opacity: 0.9; }
+
+        /* أزرار التحكم */
+        .nav-controls {
+            position: fixed;
+            bottom: 30px;
+            left: 30px;
+            z-index: 1001;
+        }
+
+        .ctrl-btn {
+            width: 55px;
+            height: 55px;
+            background: var(--accent-color);
+            color: var(--primary-color);
+            border: none;
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            text-decoration: none;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+            transition: 0.3s;
+        }
+
+        /* --- المكان الجديد لخانة "من نحن" (أسفل اليمين) --- */
+        .about-section-new {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 300px;
+            background: rgba(26, 60, 52, 0.4);
+            backdrop-filter: blur(10px);
+            border-right: 4px solid var(--accent-color);
+            padding: 15px 20px;
+            border-radius: 10px 0 0 10px;
+            text-align: right;
+            z-index: 1000;
+        }
+
+        .about-section-new h3 {
+            margin: 0 0 8px 0;
+            font-family: 'Amiri', serif;
+            color: var(--accent-color);
+            font-size: 1.3rem;
+        }
+
+        .about-section-new p {
+            margin: 0;
+            font-size: 0.9rem;
+            color: #d1d1d1;
+            line-height: 1.5;
+        }
+
+        /* خلفية الواجهة */
+        .hero-section {
+            background: linear-gradient(rgba(26, 60, 52, 0.85), rgba(13, 27, 30, 0.95)), 
+                        url('https://images.unsplash.com/photo-1524995997946-a1c2e315a42f?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80');
+            background-size: cover;
+            background-position: center;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 0 20px;
+        }
+
+        .logo {
+            font-family: 'Amiri', serif;
+            font-size: 3.5rem;
+            color: white;
+            margin-bottom: 5px;
+            text-shadow: 0 0 15px rgba(197, 160, 89, 0.4);
+        }
+
+        .sub-text {
+            color: var(--accent-color);
+            font-size: 1.2rem;
+            margin-bottom: 25px;
+            font-weight: 300;
+        }
+
+        .poetry-box {
+            max-width: 800px;
+            margin: 20px 0;
+            border-right: 5px solid var(--accent-color);
+            padding: 25px 40px;
+            background: rgba(255, 255, 255, 0.04);
+            border-radius: 0 20px 20px 0;
+        }
+
+        .poetry-line {
+            font-family: 'Amiri', serif;
+            font-size: 2.2rem;
+            line-height: 1.8;
+            color: #ffffff;
+            margin: 0;
+        }
+
+        .enter-btn {
+            margin-top: 40px;
+            padding: 18px 65px;
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: #fff;
+            background: linear-gradient(45deg, #1a3c34, #2c5e52);
+            border: 2px solid var(--accent-color);
+            border-radius: 50px;
+            cursor: pointer;
+            text-decoration: none;
+            transition: 0.4s;
+        }
+
+        .enter-btn:hover { background: var(--accent-color); color: #1a3c34; transform: scale(1.08); }
+
+        footer { position: absolute; bottom: 10px; font-size: 0.8rem; opacity: 0.5; width: 100%; text-align: center; }
+
+        /* إخفاء الخانة في الشاشات الصغيرة جداً لعدم الزحام */
+        @media (max-width: 768px) {
+            .about-section-new { position: relative; right: auto; bottom: auto; width: 85%; margin: 20px auto; border-radius: 10px; }
+        }
+    </style>
+</head>
+<body>
+
+    <header class="school-header">
+        <p class="school-name">بإشراف: مدرسة خالد بن الوليد الثانوية - لواء الموقر</p>
+        <p class="student-credit">عمل الطالب:إسحٰق نضال حريز </p>
+    </header>
+
+    <div class="about-section-new">
+        <h3>من نحن</h3>
+        <p>
+            
+أُنشئ هذا الموقع استجابةً لإعلان وزارة التربية والتعليم عن مسابقة "أفضل مدرسة داعمة للغة العربية" تحت عنوان "صوت الضاد"، وذلك بهدف إبراز مكانة اللغة العربية وتعزيز حضورها بين الطلبة بأساليب إبداعية ومعاصرة.
+
+وقد تم إعداد هذا الموقع بإشراف مدرسة خالد بن الوليد الثانوية للبنين / لواء الموقر، ليكون منصة تعليمية تجمع بين المعرفة والمتعة، وتقدم محتوى متنوعًا في مجالات اللغة العربية من معاجم وشعر وقصص ونحو وبلاغة، بما يسهم في خدمة لغتنا الجميلة وترسيخ حبها في نفوس الطلبة.
+        </p>
+    </div>
+
+              
+      
+
+    <section class="hero-section">
+        <div class="logo">المكتبة العلمية</div>
+        <p class="sub-text">صرحُ المعرفةِ بلسانٍ عربيٍّ مبين</p>
+        
+        <div class="poetry-box">
+            <p class="poetry-line">
+                إِنَّ الَّذي مَلأَ اللُغاتِ مَحاسِناً <br>
+                جَعَلَ الجَمالَ وَسِرَّهُ في الضادِ
+            </p>
+        </div>
+
+        <a href="1.html" class="enter-btn">دخول الموقع</a>
+
+        <footer>
+            جميع الحقوق محفوظة المكتبة العلمية &copy; 2026 | مدرسة خالد بن الوليد
+        </footer>
+    </section>
+
+</body>
+</html>
